@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="Discover CloudScent home and car air fresheners, diffusers, and scents for every space.">
+  <title>CloudScent — Freshen every space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #292632;
+      --muted: #77737f;
+      --plum: #765a83;
+      --plum-dark: #60476c;
+      --lavender: #eee8f1;
+      --cream: #f7f5f0;
+      --line: #e8e4e6;
+      --white: #fff;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    :focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    .announcement {
+      padding: 10px 20px;
+      color: var(--white);
+      background: var(--plum-dark);
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      background: rgba(247, 245, 240, .95);
+      border-bottom: 1px solid rgba(41, 38, 50, .08);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      width: min(1240px, calc(100% - 64px));
+      min-height: 78px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+    .brand-logo { display: block; width: 92px; height: 92px; object-fit: contain; }
+    .footer-brand .brand-logo { width: 110px; height: 110px; }
+    .main-nav { display: flex; align-items: center; gap: 34px; }
+    .main-nav a, .header-actions button {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .main-nav a { transition: color .2s ease; }
+    .main-nav a:hover { color: var(--plum); }
+    .header-actions { display: flex; align-items: center; gap: 20px; }
+    .header-actions button {
+      border: 0;
+      padding: 8px 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .cart-button { display: inline-flex; align-items: center; gap: 8px; }
+    .cart-count {
+      width: 21px;
+      height: 21px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--plum);
+      font-size: 10px;
+      letter-spacing: 0;
+    }
+    .menu-toggle { display: none; }
+
+    .hero {
+      width: min(1360px, calc(100% - 48px));
+      min-height: 560px;
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      background: #e9e1eb;
+    }
+    .hero-copy {
+      align-self: center;
+      padding: 72px clamp(36px, 7vw, 100px);
+    }
+    .eyebrow {
+      margin: 0 0 20px;
+      color: var(--plum-dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+    h1 {
+      max-width: 520px;
+      margin-bottom: 18px;
+      font-size: clamp(48px, 6vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+    }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 390px;
+      margin-bottom: 30px;
+      color: #625e68;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid var(--ink);
+      padding: 0 23px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+      cursor: pointer;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--plum-dark); border-color: var(--plum-dark); }
+    .button-light { color: var(--ink); background: transparent; }
+    .button-light:hover { color: var(--white); }
+    .hero-art {
+      position: relative;
+      min-height: 500px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 52%, #faf6f0 0 20%, #d7c8db 21% 40%, #bba8c2 75%);
+    }
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      transform: rotate(-28deg);
+    }
+    .hero-art::before { width: 440px; height: 640px; top: -40px; left: 17%; }
+    .hero-art::after { width: 330px; height: 510px; top: 40px; left: 28%; }
+    .hero-art-logo {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-note {
+      position: absolute;
+      right: 9%;
+      bottom: 11%;
+      color: rgba(255,255,255,.92);
+      font-family: var(--serif);
+      font-size: 21px;
+      font-style: italic;
+    }
+    .benefits {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 27px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .benefits div { color: var(--muted); font-size: 11px; letter-spacing: .04em; }
+    .benefits strong { margin-right: 5px; color: var(--ink); font-weight: 600; }
+    .section { width: min(1240px, calc(100% - 64px)); margin: 0 auto; padding: 100px 0; }
+    .section-heading { margin-bottom: 35px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .section-heading .eyebrow { margin-bottom: 10px; }
+    h2 { margin-bottom: 0; font-size: clamp(34px, 4vw, 48px); letter-spacing: -.04em; }
+    .text-link {
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--plum);
+      color: var(--plum-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .product-search {
+      width: min(360px, 100%);
+      margin: 0 0 24px auto;
+      display: block;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+    }
+    .no-results { margin: 24px 0 0; color: var(--muted); font-size: 13px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .product-card { min-width: 0; }
+    .product-image {
+      position: relative;
+      height: 310px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #eee9e5;
+    }
+    .product-image::before {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.48);
+      content: "";
+    }
+    .product-image.sage { background: #e5e9df; }
+    .product-image.rose { background: #efe3e4; }
+    .product-image.amber { background: #eee4d5; }
+    .product-image.lilac { background: #e9e2ed; }
+    .product-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-photo.contain { object-fit: contain; }
+    .badge {
+      position: absolute;
+      z-index: 2;
+      top: 13px;
+      left: 13px;
+      padding: 7px 9px;
+      background: rgba(255,255,255,.82);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .product-details { padding: 17px 2px 0; }
+    .product-title { margin: 0 0 5px; font-family: var(--serif); font-size: 20px; }
+    .product-notes { margin-bottom: 14px; color: var(--muted); font-size: 11px; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { font-size: 13px; font-weight: 700; }
+    .add-button {
+      border: 0;
+      border-bottom: 1px solid var(--plum);
+      padding: 4px 0;
+      background: transparent;
+      color: var(--plum-dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .story {
+      min-height: 380px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e8e1e9;
+    }
+    .story-art {
+      position: relative;
+      min-height: 380px;
+      overflow: hidden;
+      background: linear-gradient(rgba(41, 38, 50, .08), rgba(41, 38, 50, .08)), url("reed-diffusers.jpg") center / cover no-repeat;
+    }
+    .story-art::before, .story-art::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 280px;
+      height: 420px;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 50%;
+      content: "";
+      transform: translate(-50%, -50%) rotate(35deg);
+    }
+    .story-art::after { width: 210px; height: 340px; transform: translate(-50%, -50%) rotate(-35deg); }
+    .story-copy { align-self: center; padding: 60px clamp(32px, 7vw, 96px); }
+    .story-copy h2 { max-width: 440px; margin-bottom: 17px; }
+    .story-copy p:not(.eyebrow) { max-width: 420px; margin-bottom: 25px; color: #625e68; font-size: 13px; line-height: 1.85; }
+    .newsletter { padding: 78px 24px 84px; background: #f0edf0; text-align: center; }
+    .newsletter h2 { margin-bottom: 12px; font-size: 38px; }
+    .newsletter p { margin-bottom: 25px; color: var(--muted); font-size: 13px; }
+    .newsletter-form { width: min(430px, 100%); margin: auto; display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid #8e8792; }
+    .newsletter-form input[type="email"] {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 14px 4px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+    }
+    .newsletter-consent { grid-column: 1 / -1; display: flex; align-items: start; gap: 8px; padding: 10px 0; color: var(--muted); text-align: left; font-size: 11px; line-height: 1.5; }
+    .newsletter-consent input { margin: 2px 0 0; }
+    .newsletter-form button {
+      border: 0;
+      padding: 0 4px 0 16px;
+      background: transparent;
+      color: var(--plum-dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .newsletter-status { min-height: 18px; margin: 12px auto 0; color: var(--plum-dark); font-size: 12px; }
+    .newsletter-status[data-error="true"], .checkout-status[data-error="true"] { color: #a33b32; }
+    .checkout-dialog { width: min(760px, calc(100% - 32px)); max-height: min(92vh, 900px); overflow: auto; border: 0; padding: 0; color: var(--ink); background: var(--cream); box-shadow: 0 18px 60px rgba(0,0,0,.25); }
+    .checkout-dialog::backdrop { background: rgba(28,25,33,.62); }
+    .checkout-form { display: grid; gap: 14px; padding: 28px; }
+    .checkout-form h2 { margin: 0; font-size: 32px; }
+    .checkout-form > p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .checkout-items { padding: 12px; background: var(--lavender); font-size: 12px; line-height: 1.7; white-space: pre-line; }
+    .checkout-status { min-height: 18px; margin: 0; color: var(--plum-dark); font-size: 12px; }
+    .order-form-frame { width: 100%; height: min(64vh, 680px); min-height: 420px; border: 0; background: transparent; }
+    .checkout-form-link { color: var(--plum-dark); font-size: 12px; font-weight: 700; text-decoration: underline; }
+    .checkout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .checkout-actions .button { border: 0; }
+    .checkout-cancel { border: 0; padding: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+    .checkout-whatsapp { color: var(--plum-dark); font-size: 12px; font-weight: 700; text-decoration: underline; }
+    .form-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .site-footer { padding: 60px 0 25px; color: #e9e5ea; background: #292632; }
+    .footer-inner { width: min(1240px, calc(100% - 64px)); margin: auto; }
+    .footer-top { padding-bottom: 45px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
+    .footer-brand { color: var(--white); }
+    .footer-intro { max-width: 270px; margin: 17px 0 0; color: #bcb7c1; font-size: 12px; line-height: 1.8; }
+    .footer-column h3 { margin: 4px 0 19px; color: #fff; font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .footer-column a { display: block; width: fit-content; margin: 0 0 12px; color: #bcb7c1; font-size: 11px; }
+    .footer-column a:hover { color: var(--white); }
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 50%;
+      color: #e9e5ea;
+      transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .social-links a:hover { transform: translateY(-2px); border-color: var(--white); background: rgba(255,255,255,.1); color: var(--white); }
+    .social-links svg { width: 17px; height: 17px; fill: currentColor; }
+    .email-link { display: block; width: fit-content; margin-top: 16px; color: #bcb7c1; font-size: 11px; }
+    .email-link:hover { color: var(--white); }
+    [hidden] { display: none !important; }
+    .footer-bottom { padding-top: 20px; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.15); color: #aaa4af; font-size: 10px; }
+    .toast {
+      position: fixed;
+      z-index: 10;
+      right: 24px;
+      bottom: 24px;
+      padding: 14px 20px;
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 0 8px 24px rgba(0,0,0,.18);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 850px) {
+      .header-inner { width: calc(100% - 40px); min-height: 68px; }
+      .menu-toggle { display: inline-flex; border: 0; padding: 7px; background: transparent; cursor: pointer; }
+      .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 20px;
+        background: var(--cream);
+        border-bottom: 1px solid var(--line);
+      }
+      .main-nav.open { display: flex; flex-direction: column; }
+      .main-nav a { padding: 13px 0; border-top: 1px solid var(--line); }
+      .header-actions { gap: 12px; }
+      .header-actions .search-button { display: none; }
+      .hero { min-height: 450px; grid-template-columns: 1fr 1fr; }
+      .hero-copy { padding: 48px 34px; }
+      .hero-art { min-height: 450px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
+      .product-image { height: 340px; }
+      .section { padding: 76px 0; }
+      .footer-top { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .announcement { font-size: 9px; }
+      .header-inner { width: calc(100% - 28px); gap: 10px; }
+      .brand { font-size: 22px; }
+      .brand-logo { width: 84px; height: 84px; }
+      .footer-brand .brand-logo { width: 96px; height: 96px; }
+      .header-actions button { font-size: 10px; }
+      .hero { width: calc(100% - 24px); margin-top: 12px; grid-template-columns: 1fr; }
+      .hero-copy { padding: 45px 27px 35px; }
+      h1 { max-width: 360px; font-size: 54px; }
+      .hero-art { min-height: 335px; }
+      .hero-note { right: 7%; bottom: 8%; font-size: 17px; }
+      .benefits { width: calc(100% - 28px); grid-template-columns: 1fr; gap: 13px; padding: 20px 0; }
+      .section { width: calc(100% - 32px); padding: 65px 0; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 25px; }
+      .product-grid { gap: 26px 12px; }
+      .product-image { height: 225px; }
+      .product-image::before { width: 145px; height: 145px; }
+      .product-title { font-size: 17px; }
+      .product-notes { min-height: 28px; font-size: 10px; line-height: 1.5; }
+      .product-bottom { align-items: start; flex-direction: column; }
+      .story { grid-template-columns: 1fr; }
+      .story-art { min-height: 290px; }
+      .story-copy { padding: 42px 28px 48px; }
+      .newsletter { padding: 62px 20px; }
+      .newsletter h2 { font-size: 32px; }
+      .checkout-form { padding: 22px; }
+      .order-form-frame { height: 62vh; min-height: 360px; }
+      .footer-inner { width: calc(100% - 40px); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+      .footer-top > :first-child { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Welcome to CloudScent — freshen your home and car, with complimentary shipping over GH₵75</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <a class="brand" href="#" aria-label="CloudScent home">
+        <img class="brand-logo" src="cloudscent-logo.png" alt="CloudScent logo">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#shop">Shop all</a>
+        <a href="#shop">Home fresheners</a>
+        <a href="#shop">Car fresheners</a>
+        <a href="#story">Our story</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-button" type="button" aria-label="Search products">Search</button>
+        <button class="cart-button" type="button" aria-label="Shopping bag, 0 items">Bag <span class="cart-count" aria-live="polite">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A fresh feeling, wherever you are</p>
+        <h1 id="hero-title">Freshen every space.</h1>
+        <p>Find the right scent for the rooms you unwind in and the roads you travel. Explore home diffusers, bathroom fresheners, and car scents in one place.</p>
+        <a class="button" href="#shop">Shop air fresheners <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art">
+        <img class="hero-art-logo" src="car-diffusers.jpg" alt="Hanging car air fresheners ready to freshen your drive">
+        <span class="hero-note">Scent for every journey.</span>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Shopping benefits">
+      <div><strong>For home and car</strong> scents for every space</div>
+      <div><strong>Complimentary shipping</strong> on orders over GH₵75</div>
+      <div><strong>Find your fresh</strong> explore scents for every space</div>
+    </section>
+
+    <section class="section" id="shop" aria-labelledby="shop-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Freshen up your everyday</p><h2 id="shop-title">Shop air fresheners</h2></div>
+        <a class="text-link" href="#newsletter">Get product updates <span aria-hidden="true">→</span></a>
+      </div>
+      <label class="sr-only" for="product-search">Search air fresheners</label>
+      <input class="product-search" id="product-search" type="search" placeholder="Search air fresheners..." autocomplete="off">
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image amber"><span class="badge">Pack of 5</span><img class="product-photo" src="godrej-aer-freshener.jpg" alt="Godrej Aer Power Pocket bathroom freshener pack of five" loading="lazy"></div>
+          <div class="product-details"><h3 class="product-title">Aer Power Pocket</h3><p class="product-notes">Bathroom freshener · assorted scents</p><div class="product-bottom"><span class="price">Price on request</span><button class="add-button" type="button" data-product="Aer Power Pocket">Add to bag +</button></div></div>
+        </article>
+        <article class="product-card">
+          <div class="product-image sage"><img class="product-photo contain" src="ikeda-car-fresheners.png" alt="IKEDA liquid air freshener assortment" loading="lazy"></div>
+          <div class="product-details"><h3 class="product-title">IKEDA Liquid Air Freshener</h3><p class="product-notes">Assorted scents · 120 g each</p><div class="product-bottom"><span class="price">Price on request</span><button class="add-button" type="button" data-product="IKEDA Liquid Air Freshener">Add to bag +</button></div></div>
+        </article>
+        <article class="product-card">
+          <div class="product-image rose"><img class="product-photo" src="car-diffusers.jpg" alt="Hanging car diffuser bottles" loading="lazy"></div>
+          <div class="product-details"><h3 class="product-title">Hanging Car Diffusers</h3><p class="product-notes">Car air fresheners · assorted scents</p><div class="product-bottom"><span class="price">Price on request</span><button class="add-button" type="button" data-product="Hanging Car Diffusers">Add to bag +</button></div></div>
+        </article>
+        <article class="product-card">
+          <div class="product-image lilac"><img class="product-photo" src="reed-diffusers.jpg" alt="Reed diffusers for home fragrance" loading="lazy"></div>
+          <div class="product-details"><h3 class="product-title">Reed Diffusers</h3><p class="product-notes">Home air freshener · assorted scents</p><div class="product-bottom"><span class="price">Price on request</span><button class="add-button" type="button" data-product="Reed Diffusers">Add to bag +</button></div></div>
+        </article>
+      </div>
+      <p class="no-results" role="status" hidden>No air fresheners match your search.</p>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="story-art" role="img" aria-label="A home diffuser bringing fragrance to an inviting room"></div>
+      <div class="story-copy">
+        <p class="eyebrow">A fresher everyday</p>
+        <h2 id="story-title">Feel good, wherever you are.</h2>
+        <p>From a welcoming home to a fresh-feeling drive, CloudScent brings together air fresheners for the spaces you spend time in. Explore the collection and find a scent that suits yours.</p>
+        <a class="button button-light" href="#shop">Explore fresheners <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+      <p class="eyebrow">A little freshness in your inbox</p>
+      <h2 id="newsletter-title">Stay fresh with CloudScent.</h2>
+      <p>Request email updates about home and car fresheners, new scents, and product offers.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <label class="sr-only" for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="Your email address" required>
+        <button type="submit">Request updates →</button>
+        <label class="newsletter-consent" for="updates-consent">
+          <input id="updates-consent" name="consent" type="checkbox" required>
+          <span>I agree to receive CloudScent email updates.</span>
+        </label>
+        <div class="form-trap" aria-hidden="true"><label for="newsletter-website">Leave this field blank</label><input id="newsletter-website" name="website" tabindex="-1" autocomplete="off"></div>
+      </form>
+      <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <section class="checkout-form">
+      <h2 id="checkout-title">Your order</h2>
+      <p>Complete the Google Form below to send your order request. Prices will be confirmed by CloudScent.</p>
+      <div class="checkout-items" id="checkout-items"></div>
+      <p class="checkout-status" id="checkout-status" role="status" aria-live="polite">Include the products and quantities listed above in the form.</p>
+      <iframe class="order-form-frame" id="google-order-form" title="CloudScent order form" loading="lazy" hidden></iframe>
+      <a class="checkout-form-link" id="google-order-form-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the order form in a new tab</a>
+      <div class="checkout-actions">
+        <button class="checkout-cancel" id="checkout-cancel" type="button">Close</button>
+        <a class="checkout-whatsapp" id="checkout-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Ask about this order in WhatsApp</a>
+      </div>
+    </section>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <a class="brand footer-brand" href="#" aria-label="CloudScent home">
+            <img class="brand-logo" src="cloudscent-logo.png" alt="CloudScent logo">
+          </a>
+          <p class="footer-intro">Air fresheners and diffusers for the rooms you love and the journeys you take.</p>
+        </div>
+        <div class="footer-column"><h3>Explore</h3><a href="#shop">Home fresheners</a><a href="#shop">Car fresheners</a><a href="#shop">Diffusers</a></div>
+        <div class="footer-column"><h3>We're here</h3><a href="#newsletter">Contact us</a><a href="#shop">Product enquiries</a><a href="#newsletter">Shipping questions</a></div>
+        <div class="footer-column">
+          <h3>Find us online</h3>
+          <div class="social-links" aria-label="CloudScent social media">
+            <a href="https://www.instagram.com/millyshub/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — Milly's Hub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/millyshub/" target="_blank" rel="noopener noreferrer" aria-label="Facebook — Milly's Hub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.4c-.9-.1-1.9-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.9v2.4H6.5V13h3.2v9h3.8Z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@millyshub" target="_blank" rel="noopener noreferrer" aria-label="TikTok — Milly's Hub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.2a5.7 5.7 0 0 1-3.5-3.5A6.2 6.2 0 0 1 15.8 1h-4v14.1a2.6 2.6 0 1 1-2.6-2.6c.4 0 .8.1 1.2.3V8.7a6.6 6.6 0 1 0 5.4 6.5V8a9.5 9.5 0 0 0 5.2 1.5v-4a5.7 5.7 0 0 1-1.4.7Z"/></svg>
+            </a>
+            <a href="https://www.snapchat.com/add/arqosuahlyricsl" target="_blank" rel="noopener noreferrer" aria-label="Snapchat — arqosuahlyricsl">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFC00" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Z"/><path fill="#111" d="M12 4.7c-2.4 0-3.8 1.8-3.8 4.2 0 .7.1 1.5.2 2.1-.4.3-1 .4-1.6.1-.4-.2-.8-.1-1 .2-.2.4 0 .8.5 1 .6.3 1.2.4 1.8.4-.2.6-.7 1.2-1.6 1.7-.5.3-1 .4-1.5.5-.3.1-.5.3-.4.6.1.3.4.4.8.4.4 0 .9 0 1.2.2.3.2.4.5.5.9.1.3.3.5.7.4.9-.2 1.5-.1 2.2.3.6.4 1.2.8 2 1.2.1.1.3.1.5 0 .8-.4 1.4-.8 2-1.2.7-.4 1.3-.5 2.2-.3.4.1.6-.1.7-.4.1-.4.2-.7.5-.9.3-.2.8-.2 1.2-.2.4 0 .7-.1.8-.4.1-.3-.1-.5-.4-.6-.5-.1-1-.2-1.5-.5-.9-.5-1.4-1.1-1.6-1.7.6 0 1.2-.1 1.8-.4.5-.2.7-.6.5-1-.2-.3-.6-.4-1-.2-.6.3-1.2.2-1.6-.1.1-.6.2-1.4.2-2.1 0-2.4-1.4-4.2-3.8-4.2Z"/></svg>
+            </a>
+            <a href="https://www.pinterest.com/millyshub/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest — Milly's Hub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c0-.8 0-1.8.2-2.7l1.3-5.5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.5-.3 1 .5 1.8 1.5 1.8 1.8 0 3.1-2.3 3.1-5.1 0-2.1-1.4-3.7-4-3.7-2.9 0-4.7 2.1-4.7 4.5 0 .8.2 1.4.6 1.9.2.2.2.3.1.6l-.2.8c-.1.3-.3.4-.6.3-1.3-.5-1.9-1.9-1.9-3.5 0-2.6 2.2-5.7 6.7-5.7 3.6 0 6 2.6 6 5.5 0 3.8-2.1 6.7-5.1 6.7-1 0-2-.6-2.3-1.2l-.7 2.7c-.2 1-.7 1.9-1.1 2.7A10 10 0 1 0 12 2Z"/></svg>
+            </a>
+            <a href="https://x.com/millyshub" target="_blank" rel="noopener noreferrer" aria-label="X — Milly's Hub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>
+            </a>
+          </div>
+          <a class="email-link" href="https://www.snapchat.com/add/arqosuahlyricsl" target="_blank" rel="noopener noreferrer">Snapchat: arqosuahlyricsl</a>
+          <a class="email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Millicentkoranteng31%40gmail.com" target="_blank" rel="noopener noreferrer">Email: Millicentkoranteng31@gmail.com</a>
+          <a class="email-link" href="https://wa.me/233599556792" target="_blank" rel="noopener noreferrer">WhatsApp: 059 955 6792</a>
+          <a class="email-link" id="paystack-payment-page" href="#" target="_blank" rel="noopener noreferrer" hidden>Pay with Paystack</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 CloudScent. All rights reserved.</span><span>Freshen up, wherever life takes you.</span></div>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
